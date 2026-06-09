@@ -1,338 +1,931 @@
 <!DOCTYPE html>
-
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Undangan Invitation</title>
-
+<title>Undangan-Invitation — Undangan Digital Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-    --bg:#ffffff;
-    --card:#f8fafc;
-    --text:#111827;
-    --primary:#7c3aed;
-    --secondary:#ec4899;
-}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-.dark{
-    --bg:#0f172a;
-    --card:#1e293b;
-    --text:#f8fafc;
-    --primary:#a855f7;
-    --secondary:#f472b6;
-}
+  :root {
+    --krem: #FAF6F0;
+    --emas: #C9A96E;
+    --emas-gelap: #A07840;
+    --coklat: #2C1A0E;
+    --mawar: #E8C4B8;
+    --mawar-gelap: #C49080;
+    --putih: #FFFFFF;
+    --abu: #7A6B5E;
+  }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:system-ui,sans-serif;
-}
+  html { scroll-behavior: smooth; }
 
-body{
-    background:var(--bg);
-    color:var(--text);
-    transition:.3s;
-}
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--krem);
+    color: var(--coklat);
+    overflow-x: hidden;
+  }
 
-.container{
-    width:min(1200px,90%);
-    margin:auto;
-}
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 5vw;
+    background: rgba(250, 246, 240, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+  }
 
-nav{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:20px 0;
-}
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--coklat);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
 
-.logo{
-    font-size:24px;
-    font-weight:700;
-}
+  .nav-logo span { color: var(--emas); }
 
-.toggle{
-    border:none;
-    padding:10px 15px;
-    border-radius:12px;
-    cursor:pointer;
-    background:var(--primary);
-    color:white;
-}
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
 
-.hero{
-    min-height:90vh;
-    display:flex;
-    align-items:center;
-    text-align:center;
-}
+  nav ul a {
+    text-decoration: none;
+    color: var(--abu);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
 
-.hero-content{
-    width:100%;
-}
+  nav ul a:hover { color: var(--emas); }
 
-.hero h1{
-    font-size:clamp(2.5rem,6vw,5rem);
-    margin-bottom:20px;
-}
+  .btn-nav {
+    background: var(--coklat);
+    color: var(--krem) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 2rem;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.05em;
+    transition: background 0.2s !important;
+  }
 
-.hero p{
-    max-width:700px;
-    margin:auto;
-    line-height:1.7;
-    opacity:.8;
-}
+  .btn-nav:hover { background: var(--emas-gelap) !important; color: var(--putih) !important; }
 
-.buttons{
-    margin-top:30px;
-    display:flex;
-    justify-content:center;
-    gap:15px;
-    flex-wrap:wrap;
-}
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 7rem 5vw 4rem;
+    position: relative;
+    overflow: hidden;
+  }
 
-.btn{
-    padding:14px 24px;
-    text-decoration:none;
-    border-radius:12px;
-    font-weight:600;
-}
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='600' height='600' viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9A96E' stroke-width='0.5' opacity='0.25'%3E%3Cellipse cx='300' cy='300' rx='280' ry='220'/%3E%3Cellipse cx='300' cy='300' rx='220' ry='170'/%3E%3Cpath d='M300 80 Q360 150 300 220 Q240 150 300 80Z'/%3E%3Cpath d='M300 520 Q360 450 300 380 Q240 450 300 520Z'/%3E%3Cpath d='M80 300 Q150 240 220 300 Q150 360 80 300Z'/%3E%3Cpath d='M520 300 Q450 240 380 300 Q450 360 520 300Z'/%3E%3Ccircle cx='300' cy='300' r='4'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 70%;
+    pointer-events: none;
+  }
 
-.btn-primary{
-    background:var(--primary);
-    color:white;
-}
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--emas);
+    margin-bottom: 1.5rem;
+  }
 
-.btn-secondary{
-    border:2px solid var(--primary);
-    color:var(--primary);
-}
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--coklat);
+    max-width: 14ch;
+    margin: 0 auto 1rem;
+  }
 
-.section{
-    padding:80px 0;
-}
+  .hero h1 em {
+    font-style: italic;
+    color: var(--emas);
+  }
 
-.title{
-    text-align:center;
-    margin-bottom:50px;
-    font-size:2rem;
-}
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--abu);
+    font-weight: 300;
+    max-width: 40ch;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
 
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-}
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
 
-.card{
-    background:var(--card);
-    padding:25px;
-    border-radius:20px;
-    transition:.3s;
-}
+  .btn-primary {
+    background: var(--coklat);
+    color: var(--krem);
+    padding: 0.9rem 2.2rem;
+    border-radius: 3rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+  }
 
-.card:hover{
-    transform:translateY(-5px);
-}
+  .btn-primary:hover { background: var(--emas-gelap); transform: translateY(-1px); }
 
-.price{
-    font-size:2rem;
-    margin:15px 0;
-    color:var(--primary);
-}
+  .btn-ghost {
+    color: var(--coklat);
+    padding: 0.9rem 2rem;
+    font-size: 0.875rem;
+    text-decoration: none;
+    border-bottom: 1px solid var(--emas);
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
 
-.card ul{
-    list-style:none;
-    margin:20px 0;
-}
+  .btn-ghost:hover { color: var(--emas); }
 
-.card li{
-    margin-bottom:10px;
-}
+  /* DEMO UNDANGAN */
+  .demo-section {
+    padding: 5rem 5vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 
-.footer{
-    text-align:center;
-    padding:40px 0;
-    opacity:.7;
-}
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--emas);
+    margin-bottom: 1rem;
+  }
 
-.preview{
-    height:180px;
-    border-radius:15px;
-    background:linear-gradient(
-        135deg,
-        var(--primary),
-        var(--secondary)
-    );
-    margin-bottom:15px;
-}
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 400;
+    text-align: center;
+    color: var(--coklat);
+    margin-bottom: 0.75rem;
+  }
 
-.cta{
-    text-align:center;
-    padding:100px 20px;
-    background:linear-gradient(
-        135deg,
-        var(--primary),
-        var(--secondary)
-    );
-    color:white;
-}
+  .section-desc {
+    color: var(--abu);
+    font-size: 0.95rem;
+    text-align: center;
+    max-width: 45ch;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+  }
 
-.cta h2{
-    margin-bottom:20px;
-    font-size:2.5rem;
-}
+  .demo-card {
+    background: var(--putih);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(44, 26, 14, 0.12);
+    position: relative;
+  }
+
+  .demo-header {
+    background: var(--coklat);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .demo-ornament {
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+    background-image: url("data:image/svg+xml,%3Csvg width='300' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9A96E' stroke-width='1'%3E%3Cellipse cx='150' cy='100' rx='140' ry='90'/%3E%3Cellipse cx='150' cy='100' rx='100' ry='60'/%3E%3Cpath d='M150 10 Q190 50 150 90 Q110 50 150 10Z'/%3E%3Cpath d='M150 190 Q190 150 150 110 Q110 150 150 190Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+  }
+
+  .demo-header p {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--emas);
+    margin-bottom: 0.75rem;
+    position: relative;
+  }
+
+  .demo-names {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 400;
+    color: var(--krem);
+    line-height: 1.15;
+    position: relative;
+  }
+
+  .demo-names em {
+    display: block;
+    font-size: 1rem;
+    color: var(--emas);
+    font-style: italic;
+    margin: 0.25rem 0;
+  }
+
+  .demo-body {
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .demo-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .demo-divider::before, .demo-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--mawar);
+  }
+
+  .demo-divider span {
+    font-size: 1.2rem;
+    color: var(--emas);
+  }
+
+  .demo-info-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .demo-info-box {
+    background: var(--krem);
+    border-radius: 0.75rem;
+    padding: 1rem;
+  }
+
+  .demo-info-box .label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--abu);
+    margin-bottom: 0.3rem;
+  }
+
+  .demo-info-box .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--coklat);
+    font-weight: 400;
+  }
+
+  .demo-info-box .value-small {
+    font-size: 0.8rem;
+    color: var(--abu);
+    margin-top: 0.15rem;
+  }
+
+  .demo-rsvp-btn {
+    width: 100%;
+    background: var(--coklat);
+    color: var(--krem);
+    padding: 0.85rem;
+    border-radius: 3rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+
+  .demo-rsvp-btn:hover { background: var(--emas-gelap); }
+
+  /* TEMPLATE */
+  .templates-section {
+    padding: 5rem 5vw;
+    background: var(--coklat);
+  }
+
+  .templates-section .section-title { color: var(--krem); }
+  .templates-section .section-desc { color: rgba(250,246,240,0.6); }
+  .templates-section .section-label { color: var(--emas); }
+
+  .template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .template-card {
+    background: rgba(250,246,240,0.07);
+    border: 1px solid rgba(201,169,110,0.25);
+    border-radius: 1rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .template-card:hover { transform: translateY(-4px); border-color: var(--emas); }
+
+  .template-thumb {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-style: italic;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .template-thumb.t1 { background: linear-gradient(135deg, #1a0f06 0%, #3d2210 100%); color: var(--emas); }
+  .template-thumb.t2 { background: linear-gradient(135deg, #0d1f1a 0%, #1a3d30 100%); color: #9FE1CB; }
+  .template-thumb.t3 { background: linear-gradient(135deg, #1a1025 0%, #2d1a40 100%); color: #CEB6F0; }
+
+  .template-meta {
+    padding: 1rem 1.25rem;
+  }
+
+  .template-meta h4 {
+    font-size: 0.9rem;
+    color: var(--krem);
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+  }
+
+  .template-meta p {
+    font-size: 0.75rem;
+    color: rgba(250,246,240,0.5);
+  }
+
+  /* HARGA */
+  .pricing-section {
+    padding: 5rem 5vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .pricing-card {
+    background: var(--putih);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 1.25rem;
+    padding: 2rem 1.75rem;
+    position: relative;
+  }
+
+  .pricing-card.featured {
+    background: var(--coklat);
+    border-color: var(--emas);
+  }
+
+  .pricing-card.featured .plan-name,
+  .pricing-card.featured .price,
+  .pricing-card.featured .price-period,
+  .pricing-card.featured ul li { color: var(--krem); }
+
+  .pricing-card.featured ul li::before { color: var(--emas); }
+  .pricing-card.featured .plan-desc { color: rgba(250,246,240,0.6); }
+
+  .badge-popular {
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--emas);
+    color: var(--coklat);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 1rem;
+    border-radius: 2rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .plan-name {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--emas);
+    margin-bottom: 0.75rem;
+  }
+
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--coklat);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .price-period {
+    font-size: 0.8rem;
+    color: var(--abu);
+    margin-bottom: 1.25rem;
+  }
+
+  .plan-desc {
+    font-size: 0.85rem;
+    color: var(--abu);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .pricing-card ul {
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+
+  .pricing-card ul li {
+    font-size: 0.85rem;
+    color: var(--coklat);
+    padding: 0.4rem 0;
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .pricing-card ul li::before {
+    content: '✦';
+    color: var(--emas);
+    font-size: 0.6rem;
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+  }
+
+  .btn-outline {
+    width: 100%;
+    border: 1px solid var(--coklat);
+    background: transparent;
+    color: var(--coklat);
+    padding: 0.8rem;
+    border-radius: 3rem;
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, color 0.2s;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+  }
+
+  .btn-outline:hover { background: var(--coklat); color: var(--krem); }
+
+  .pricing-card.featured .btn-outline {
+    border-color: var(--emas);
+    color: var(--emas);
+  }
+
+  .pricing-card.featured .btn-outline:hover {
+    background: var(--emas);
+    color: var(--coklat);
+  }
+
+  /* FITUR */
+  .features-section {
+    padding: 5rem 5vw;
+    background: var(--putih);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .feature-item {
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--krem);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.25rem;
+  }
+
+  .feature-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--coklat);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .feature-item p {
+    font-size: 0.82rem;
+    color: var(--abu);
+    line-height: 1.6;
+  }
+
+  /* TESTIMONIAL */
+  .testi-section {
+    padding: 5rem 5vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .testi-card {
+    background: var(--putih);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 1rem;
+    padding: 1.5rem;
+  }
+
+  .testi-stars {
+    color: var(--emas);
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  .testi-text {
+    font-size: 0.875rem;
+    color: var(--abu);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .testi-name {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--coklat);
+  }
+
+  .testi-sub {
+    font-size: 0.72rem;
+    color: var(--mawar-gelap);
+  }
+
+  /* CTA BOTTOM */
+  .cta-section {
+    padding: 6rem 5vw;
+    background: var(--coklat);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='800' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9A96E' stroke-width='0.5' opacity='0.2'%3E%3Cellipse cx='400' cy='200' rx='380' ry='180'/%3E%3Cellipse cx='400' cy='200' rx='300' ry='130'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    color: var(--krem);
+    font-weight: 400;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .cta-section h2 em { color: var(--emas); font-style: italic; }
+
+  .cta-section p {
+    color: rgba(250,246,240,0.65);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .cta-section .btn-primary {
+    background: var(--emas);
+    color: var(--coklat);
+    position: relative;
+  }
+
+  .cta-section .btn-primary:hover { background: #e0b97a; }
+
+  footer {
+    background: #1a0f06;
+    padding: 2rem 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  footer p {
+    font-size: 0.8rem;
+    color: rgba(250,246,240,0.4);
+  }
+
+  footer .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  footer .footer-links a {
+    font-size: 0.8rem;
+    color: rgba(250,246,240,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  footer .footer-links a:hover { color: var(--emas); }
+
+  @media (max-width: 600px) {
+    nav ul { display: none; }
+    .demo-info-row { grid-template-columns: 1fr; }
+  }
 </style>
-
 </head>
 <body>
 
-<div class="container">
-
 <nav>
-<div class="logo">Undangan Invitation</div>
-<button class="toggle" id="themeToggle">
-🌙 Dark Mode
-</button>
+  <a href="#" class="nav-logo">Undangan<span>-Invitation</span></a>
+  <ul>
+    <li><a href="#template">Tema</a></li>
+    <li><a href="#fitur">Fitur</a></li>
+    <li><a href="#harga">Harga</a></li>
+    <li><a href="#pesan" class="btn-nav">Pesan Sekarang</a></li>
+  </ul>
 </nav>
 
+<!-- HERO -->
 <section class="hero">
-<div class="hero-content">
-<h1>Buat Undangan Digital Premium</h1>
-
-<p>
-Template modern, RSVP otomatis,
-musik latar, galeri foto, countdown,
-dan link undangan yang elegan.
-</p>
-
-<div class="buttons">
-<a href="#harga" class="btn btn-primary">
-Pesan Sekarang
-</a>
-
-<a href="#template" class="btn btn-secondary">
-Lihat Template
-</a>
-</div>
-</div>
+  <p class="hero-eyebrow">Undangan Digital Premium</p>
+  <h1>Ceritakan Cinta<br>dengan <em>Elegan</em></h1>
+  <p class="hero-sub">Undangan pernikahan digital yang cantik, interaktif, dan tak terlupakan — siap dalam 24 jam.</p>
+  <div class="hero-cta">
+    <a href="#demo" class="btn-primary">Lihat Demo Langsung</a>
+    <a href="#template" class="btn-ghost">Jelajahi Tema →</a>
+  </div>
 </section>
 
-<section class="section" id="template">
-<h2 class="title">Template Populer</h2>
+<!-- DEMO UNDANGAN -->
+<section class="demo-section" id="demo">
+  <p class="section-label">Contoh Undangan</p>
+  <h2 class="section-title">Begini Tampilan Undanganmu</h2>
+  <p class="section-desc">Elegan di layar siapapun. Bisa dibagikan lewat WhatsApp, Instagram, atau tautan langsung.</p>
 
-<div class="grid">
-<div class="card">
-<div class="preview"></div>
-<h3>Elegant Gold</h3>
-</div>
-
-<div class="card">
-<div class="preview"></div>
-<h3>Luxury Black</h3>
-</div>
-
-<div class="card">
-<div class="preview"></div>
-<h3>Minimal White</h3>
-</div>
-</div>
+  <div class="demo-card">
+    <div class="demo-header">
+      <div class="demo-ornament"></div>
+      <p>Kami mengundang kehadiran Anda di pernikahan</p>
+      <div class="demo-names">
+        Rizky Ardiansyah
+        <em>&amp;</em>
+        Nadia Putri Lestari
+      </div>
+    </div>
+    <div class="demo-body">
+      <div class="demo-divider"><span>✦</span></div>
+      <div class="demo-info-row">
+        <div class="demo-info-box">
+          <p class="label">Tanggal</p>
+          <p class="value">Sabtu, 15 Maret 2025</p>
+          <p class="value-small">Pukul 10.00 WIB</p>
+        </div>
+        <div class="demo-info-box">
+          <p class="label">Lokasi</p>
+          <p class="value">Gedung Serbaguna</p>
+          <p class="value-small">Jl. Sudirman No.1, Jakarta</p>
+        </div>
+      </div>
+      <button class="demo-rsvp-btn">Konfirmasi Kehadiran (RSVP)</button>
+    </div>
+  </div>
 </section>
 
-<section class="section">
-<h2 class="title">Fitur Unggulan</h2>
-
-<div class="grid">
-<div class="card">✨ RSVP Otomatis</div>
-<div class="card">🎵 Musik Latar</div>
-<div class="card">🖼️ Galeri Foto</div>
-<div class="card">📍 Google Maps</div>
-<div class="card">⏳ Countdown Acara</div>
-<div class="card">📱 Share WhatsApp</div>
-</div>
+<!-- TEMPLATE -->
+<section class="templates-section" id="template">
+  <div style="text-align:center; margin-bottom:3rem;">
+    <p class="section-label">Pilihan Tema</p>
+    <h2 class="section-title">Temukan Gaya yang Cocok</h2>
+    <p class="section-desc" style="color:rgba(250,246,240,0.6)">Setiap tema bisa disesuaikan warna, foto, dan kontennya sepenuhnya.</p>
+  </div>
+  <div class="template-grid">
+    <div class="template-card">
+      <div class="template-thumb t1">Amore</div>
+      <div class="template-meta">
+        <h4>Amore Classic</h4>
+        <p>Elegan & timeless, nuansa coklat emas</p>
+      </div>
+    </div>
+    <div class="template-card">
+      <div class="template-thumb t2">Serenity</div>
+      <div class="template-meta">
+        <h4>Serenity Garden</h4>
+        <p>Segar & natural, nuansa hijau emerald</p>
+      </div>
+    </div>
+    <div class="template-card">
+      <div class="template-thumb t3">Lumière</div>
+      <div class="template-meta">
+        <h4>Lumière Midnight</h4>
+        <p>Mewah & modern, nuansa ungu keunguan</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="section" id="harga">
-<h2 class="title">Paket Harga</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>Basic</h3>
-<div class="price">99K</div>
-<ul>
-<li>✔ RSVP</li>
-<li>✔ Countdown</li>
-<li>✔ Template Modern</li>
-</ul>
-</div>
-
-<div class="card">
-<h3>Premium</h3>
-<div class="price">199K</div>
-<ul>
-<li>✔ Semua Basic</li>
-<li>✔ Musik</li>
-<li>✔ Galeri</li>
-<li>✔ Maps</li>
-</ul>
-</div>
-
-<div class="card">
-<h3>Exclusive</h3>
-<div class="price">299K</div>
-<ul>
-<li>✔ Semua Premium</li>
-<li>✔ Domain Custom</li>
-<li>✔ Prioritas Support</li>
-</ul>
-</div>
-
-</div>
+<!-- FITUR -->
+<section class="features-section" id="fitur">
+  <p class="section-label">Semua yang Kamu Butuhkan</p>
+  <h2 class="section-title" style="margin-bottom:0.5rem;">Fitur Lengkap</h2>
+  <p class="section-desc">Lebih dari sekadar undangan — sebuah pengalaman digital yang memukau tamu.</p>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">💌</div>
+      <h4>RSVP Digital</h4>
+      <p>Tamu konfirmasi kehadiran langsung dari undangan, data masuk otomatis ke dashboard kamu.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🗺️</div>
+      <h4>Peta Lokasi</h4>
+      <p>Integrasi Google Maps agar tamu mudah menemukan lokasi acara tanpa bingung.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🎵</div>
+      <h4>Musik Latar</h4>
+      <p>Pilih lagu favorit untuk menemani tamu membuka undanganmu. Sentuhan personal yang berkesan.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📸</div>
+      <h4>Galeri Foto</h4>
+      <p>Tampilkan momen-momen terbaikmu dalam galeri foto interaktif nan cantik.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">💬</div>
+      <h4>Ucapan & Doa</h4>
+      <p>Tamu bisa meninggalkan ucapan dan doa yang akan menjadi kenangan indah untukmu.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📱</div>
+      <h4>Tampilan Mobile</h4>
+      <p>Optimal di semua perangkat. Tampil sempurna dari WhatsApp hingga browser desktop.</p>
+    </div>
+  </div>
 </section>
 
-</div>
-
-<section class="cta">
-<h2>Siap Membuat Undangan Digital?</h2>
-
-<a
-href="https://wa.me/6282320007618"
-class="btn btn-secondary"
-style="background:white;color:#7c3aed;"
-
->
-
-Pesan via WhatsApp </a>
-
+<!-- HARGA -->
+<section class="pricing-section" id="harga">
+  <p class="section-label">Pilihan Paket</p>
+  <h2 class="section-title">Harga Transparan, Tanpa Biaya Tersembunyi</h2>
+  <p class="section-desc">Satu kali bayar, aktif selama 3 bulan penuh. Cukup untuk seluruh masa undanganmu.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <p class="plan-name">Paket Dasar</p>
+      <p class="price">Rp 49K</p>
+      <p class="price-period">aktif 3 bulan</p>
+      <p class="plan-desc">Cocok untuk yang ingin undangan digital sederhana namun tetap cantik.</p>
+      <ul>
+        <li>1 Halaman Undangan</li>
+        <li>RSVP Digital</li>
+        <li>Peta Lokasi</li>
+        <li>Ucapan & Doa</li>
+      </ul>
+      <a href="#pesan" class="btn-outline">Pilih Paket Ini</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="badge-popular">✦ Paling Diminati</div>
+      <p class="plan-name">Paket Premium</p>
+      <p class="price">Rp 99K</p>
+      <p class="price-period">aktif 6 bulan</p>
+      <p class="plan-desc">Semua fitur lengkap untuk pengalaman undangan yang benar-benar sempurna.</p>
+      <ul>
+        <li>Semua fitur Paket Dasar</li>
+        <li>Galeri Foto (max 17 foto)</li>
+        <li>Musik Latar Pilihan</li>
+        <li>Hitungan Mundur Acara</li>
+      </ul>
+      <a href="#pesan" class="btn-outline">Pilih Paket Ini</a>
+    </div>
+    <div class="pricing-card">
+      <p class="plan-name">Paket Eksklusif</p>
+      <p class="price">Rp 299K</p>
+      <p class="price-period">aktif selamanya</p>
+      <p class="plan-desc">Untuk pasangan yang ingin undangan eksklusif dengan sentuhan paling personal.</p>
+      <ul>
+        <li>Semua fitur Paket Premium</li>
+        <li>Galeri Video</li>
+        <li>Revisi Tak Terbatas</li>
+        <li>Prioritas Layanan</li>
+      </ul>
+      <a href="#pesan" class="btn-outline">Pilih Paket Ini</a>
+    </div>
+  </div>
 </section>
 
-<div class="footer">
-© 2026 Undangan Invitation
-</div>
+<!-- TESTIMONI -->
+<section class="testi-section">
+  <p class="section-label">Cerita Mereka</p>
+  <h2 class="section-title" style="margin-bottom:2.5rem;">Sudah Dipercaya Ratusan Pasangan</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <p class="testi-stars">★★★★★</p>
+      <p class="testi-text">"Tamu-tamu kami terkagum-kagum dengan undangannya. Banyak yang bertanya beli di mana. Prosesnya cepat dan timnya sangat responsif!"</p>
+      <p class="testi-name">Dinda & Farhan</p>
+      <p class="testi-sub">Menikah 10 Februari 2025 · Jakarta</p>
+    </div>
+    <div class="testi-card">
+      <p class="testi-stars">★★★★★</p>
+      <p class="testi-text">"Sangat membantu! RSVP digitalnya bikin saya nggak perlu repot rekap manual. Semua data tamu langsung rapi di dashboard."</p>
+      <p class="testi-name">Sari & Bima</p>
+      <p class="testi-sub">Menikah 22 Maret 2025 · Bandung</p>
+    </div>
+    <div class="testi-card">
+      <p class="testi-stars">★★★★★</p>
+      <p class="testi-text">"Harganya sangat terjangkau tapi hasilnya premium banget. Desainnya persis seperti yang kami bayangkan. Worth every penny!"</p>
+      <p class="testi-name">Rara & Iqbal</p>
+      <p class="testi-sub">Menikah 5 April 2025 · Surabaya</p>
+    </div>
+  </div>
+</section>
 
-<script>
-const btn = document.getElementById('themeToggle');
+<!-- CTA -->
+<section class="cta-section" id="pesan">
+  <h2>Siap Membuat Undangan<br><em>Impianmu?</em></h2>
+  <p>Proses mudah, selesai dalam 24 jam. Hubungi kami sekarang dan mulai perjalananmu.</p>
+  <a href="https://wa.me/6282320007618?text=Halo%2C%20saya%20ingin%20memesan%20undangan%20digital" class="btn-primary">Pesan via WhatsApp</a>
+</section>
 
-if(localStorage.getItem('theme')==='dark'){
-    document.body.classList.add('dark');
-    btn.innerHTML='☀️ Light Mode';
-}
-
-btn.addEventListener('click',()=>{
-    document.body.classList.toggle('dark');
-
-    if(document.body.classList.contains('dark')){
-        localStorage.setItem('theme','dark');
-        btn.innerHTML='☀️ Light Mode';
-    }else{
-        localStorage.setItem('theme','light');
-        btn.innerHTML='🌙 Dark Mode';
-    }
-});
-</script>
+<footer>
+  <p>© 2025 Undangan-Invitation. Dibuat dengan ❤️ di Indonesia.</p>
+  <div class="footer-links">
+    <a href="#">Syarat & Ketentuan</a>
+    <a href="#">Kebijakan Privasi</a>
+    <a href="#">Hubungi Kami</a>
+  </div>
+</footer>
 
 </body>
 </html>
